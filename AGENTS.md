@@ -38,7 +38,7 @@ Never pick an organization or project for the user. The function comes first, be
 - `zcAuth.init(req, { scope })` is asynchronous and needs a scope. Always pass the app to the service class, so calls run with the scope you chose.
 - `getRow` gives `null` for a missing row. `INVALID_ID` can also mean that the table is missing, so it is never turned into a 404.
 - Query rows are wrapped in the table name. Numbers come back as text. A `ROWID` stays text.
-- `LIMIT` starts at 1. A query returns 300 rows at most.
+- `LIMIT` starts at 1. A query returns 300 rows at most by default.
 - ZCQL `=` ignores upper and lower case, unique columns do not. So `tip_key` is stored in lower case.
 - The SDK sends a request again after a broken connection, inserts included. A duplicate `tip_key` then returns the saved row.
 - On Node 20, an unpinned `npm install @zcatalyst/auth` installs 0.0.4 without a warning.
@@ -54,3 +54,7 @@ Never pick an organization or project for the user. The function comes first, be
 - Log chosen fields only, never the whole error.
 - Do not tell the user that CORS, an `Origin` check or a key in the page protects the endpoint. It does not.
 - `base` in `web/vite.config.js` stays `/`.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).

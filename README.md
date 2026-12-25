@@ -188,7 +188,7 @@ curl -X POST "$API/tips" -H 'Content-Type: application/json' \
 - **`slate-config.toml` counts only for the first deploy.** After that, change the build settings in the console.
 - **A deploy from Git has no `web/.env.production`,** because git ignores it. Set `VITE_API_URL` in the [environment variables of Slate](https://docs.catalyst.zoho.com/en/slate/help/environment-variables/) instead, and deploy again.
 - **A variable in Slate wins over `web/.env.production`** (measured). If the web app calls an old address, look there.
-- **`You have reached the maximum number of deployed apps for this project`:** Slate has a limit for each project. Delete an app that you no longer need.
+- **`You have reached the maximum number of deployed apps for this project`:** Slate has a default limit for each project. Delete an app that you no longer need, or ask Catalyst support to raise the limit.
 - **A 500 on `/tips` right after the setup** usually means that the table is missing or has another name. The log then says `INVALID_ID` or a ZCQL error.
 - **If you add an API key for another service,** do not call the variable `API_KEY`. Catalyst reserves that name.
 - **Catalyst adds a technical cookie of its own** to answers from functions. The app itself sets none.
@@ -198,6 +198,10 @@ curl -X POST "$API/tips" -H 'Content-Type: application/json' \
 - **Your page needs server rendering.** Use [Next.js on Slate](https://docs.catalyst.zoho.com/en/slate/help/introduction/).
 - **People should see only their own data.** You need a sign-in, and a check in the function for each request.
 - **You already have an Express app that serves the React files.** Put it on [AppSail](https://docs.catalyst.zoho.com/en/serverless/help/appsail/introduction/). Then there is one address and no CORS.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 
