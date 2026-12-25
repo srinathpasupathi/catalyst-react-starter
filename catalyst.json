@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "source": "functions",
+    "targets": ["tips_api"],
+    "ignore": []
+  },
+  "slate": [
+    { "name": "tips-web", "source": "web" }
+  ]
+}
