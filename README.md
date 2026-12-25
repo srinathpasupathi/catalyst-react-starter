@@ -42,7 +42,7 @@ The quickest way is to open the folder in a coding agent and paste the prompt fr
 
    Then open its [Scopes & Permissions](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/scopes-and-permissions/) and clear every permission of **App User**. Only the function should reach the table.
 
-2. **Deploy the function.** It prints its address.
+2. **Deploy the function.** It prints its address. The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
 
    ```bash
    git clone https://github.com/srinathpasupathi/catalyst-react-starter.git
